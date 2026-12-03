@@ -8,6 +8,7 @@ import { NotebookPage } from "./features/notebook/NotebookPage";
 import { ReviewHome } from "./features/review/ReviewHome";
 import { ReviewSession } from "./features/review/ReviewSession";
 import { StatsPage } from "./features/stats/StatsPage";
+import { SyncButton } from "./features/sync/SyncButton";
 import { ChapterPage, StudyHome } from "./features/study/StudyPages";
 import { navigate, useHashRoute } from "./lib/useHashRoute";
 import { useStore, type Theme } from "./store";
@@ -54,6 +55,7 @@ const Settings = () => {
       >
         <Icon name="paw" />
       </button>
+      <SyncButton />
     </div>
   );
 };

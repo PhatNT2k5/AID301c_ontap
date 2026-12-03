@@ -13,6 +13,8 @@ Pet MeoLearn: mèo trắng đốm xanh đeo tai nghe ở góc dưới phải, đ
 
 Phím tắt: `1`–`4` hoặc `A`–`D` chọn đáp án, `Enter` sang câu, `←` `→` chuyển câu khi thi thử. Có giao diện sáng/tối. Mọi tiến độ lưu trong trình duyệt (localStorage).
 
+**Đồng bộ giữa các thiết bị** (nút mũi tên vòng ở góc cài đặt): máy đầu tiên bấm "Tạo mã đồng bộ", máy khác nhập mã đó. Tiến độ ôn tập, đề thi và sổ tay được đồng bộ (mỗi phần lấy bản sửa sau cùng), tự cập nhật khi mở app, khi quay lại tab, mỗi phút và sau mỗi lần trả lời. Âm thanh, giao diện, pet và bài thi thử đang làm vẫn riêng từng máy. Chỉ chạy trên bản deploy (cần `/api/sync`), không chạy khi mở file từ máy.
+
 > FPT không công khai slide hay đề cương AID301c. Phần Học tập dựa trên bộ câu hỏi và các nguồn công khai ghi trong từng chương.
 
 ## Dùng ngay
@@ -24,7 +26,7 @@ Mở `dist/index.html` bằng trình duyệt (double-click). Toàn bộ JS, CSS,
 `dist/` là site tĩnh. Có thể deploy theo một trong các cách:
 
 - Netlify: kéo thả thư mục `dist` vào https://app.netlify.com/drop
-- Vercel: import repo GitHub này, Vercel tự nhận Vite (build `npm run build`, output `dist`), không cần cấu hình thêm
+- Vercel: import repo GitHub này, Vercel tự nhận Vite (build `npm run build`, output `dist`). Để bật đồng bộ: vào project trên Vercel → Storage → thêm **Upstash for Redis** (Marketplace, gói free) và connect vào project, rồi redeploy. Function `api/sync.ts` đọc `KV_REST_API_URL` / `KV_REST_API_TOKEN` (hoặc `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`). Thiếu biến này thì app vẫn chạy, chỉ có đồng bộ báo "chưa cấu hình"
 - GitHub Pages: đưa nội dung `dist/` lên branch `gh-pages`
 
 ## Build lại

@@ -1,6 +1,6 @@
-import { useCallback, useState } from "react";
 import { sections } from "../../data";
-import { loadJson, removeKey, saveJson } from "../../lib/storage";
+import { removeKey } from "../../lib/storage";
+import { usePersisted } from "../../lib/usePersisted";
 import type { DrillRun } from "../../components/Drill";
 
 export type SectionRun = DrillRun;
@@ -25,15 +25,7 @@ const empty: Progress = { completed: [], runs: {} };
 export type SectionStatus = "done" | "doing" | "new";
 
 export const useProgress = () => {
-  const [progress, setProgress] = useState<Progress>(() => loadJson(KEY, empty));
-
-  const update = useCallback((fn: (p: Progress) => Progress) => {
-    setProgress((prev) => {
-      const next = fn(prev);
-      saveJson(KEY, next);
-      return next;
-    });
-  }, []);
+  const [progress, update] = usePersisted<Progress>(KEY, empty);
 
   // Every section is open; status only reflects what the learner has done.
   const statusOf = (sectionId: string): SectionStatus => {
@@ -71,7 +63,7 @@ export const useProgress = () => {
 
   const resetAll = () => {
     removeKey(KEY);
-    setProgress(empty);
+    update(() => empty);
   };
 
   // Suggest resuming an unfinished section first, otherwise the first one not done yet.

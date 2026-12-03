@@ -17,6 +17,8 @@ const paths = {
   check: "m5 12.5 4.5 4.5L19 7",
   lock: "M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6v-9Z",
   pie: "M12 3v9h9M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9Z",
+  sync: "M19.5 9.5A8 8 0 0 0 5 7.5M5 3.5v4h4M4.5 14.5A8 8 0 0 0 19 16.5M19 20.5v-4h-4",
+  close: "M6 6l12 12M18 6 6 18",
 } as const;
 
 export type IconName = keyof typeof paths;

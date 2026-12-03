@@ -1,6 +1,7 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, type ReactNode } from "react";
 import { useProgress, type ProgressApi } from "./features/review/progress";
-import { loadJson, removeKey, saveJson } from "./lib/storage";
+import { removeKey } from "./lib/storage";
+import { usePersisted } from "./lib/usePersisted";
 
 export type Theme = "system" | "light" | "dark";
 
@@ -20,20 +21,6 @@ type Notebook = {
 
 const NOTEBOOK_KEY = "notebook-v1";
 const emptyNotebook: Notebook = { mistakes: {}, starred: [], watched: [], exams: [] };
-
-const usePersisted = <T,>(key: string, fallback: T) => {
-  const [value, setValue] = useState<T>(() => loadJson(key, fallback));
-  const update = useCallback(
-    (fn: (prev: T) => T) =>
-      setValue((prev) => {
-        const next = fn(prev);
-        saveJson(key, next);
-        return next;
-      }),
-    [key],
-  );
-  return [value, update] as const;
-};
 
 const useNotebook = () => {
   const [book, update] = usePersisted<Notebook>(NOTEBOOK_KEY, emptyNotebook);

@@ -299,6 +299,118 @@ kbd {
 .icon-btn:hover {
   background: var(--mint);
 }
+
+/* ---------- sync ---------- */
+.sync-btn {
+  position: relative;
+}
+.sync-dot {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--right);
+}
+.sync-dot-syncing {
+  background: var(--warn);
+}
+.sync-dot-error {
+  background: var(--wrong);
+}
+.sync-dialog {
+  width: min(460px, calc(100vw - 32px));
+  margin: auto;
+  padding: 0;
+  border: 2px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 5px 5px 0 var(--line);
+}
+.sync-dialog::backdrop {
+  background: rgba(18, 28, 20, 0.45);
+}
+.sync-panel {
+  display: grid;
+  gap: 12px;
+  padding: 20px 22px 22px;
+}
+.sync-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sync-head h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+.sync-panel p {
+  margin: 0;
+}
+.sync-block {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1.5px dashed var(--line-soft);
+}
+.sync-block h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+.sync-block .btn {
+  justify-self: start;
+}
+.sync-code-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.sync-code {
+  padding: 8px 14px;
+  border: 2px dashed var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 1.3rem;
+  letter-spacing: 0.08em;
+}
+.sync-input {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 14px;
+  border: 2px solid var(--line);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.sync-input:focus {
+  outline: 2.5px dashed var(--accent);
+  outline-offset: 3px;
+}
+.sync-status {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--right);
+}
+.sync-status-syncing {
+  color: var(--warn);
+}
+.sync-status-error {
+  color: var(--wrong);
+}
+.sync-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 .main {
   position: relative;
   z-index: 1;
@@ -1651,7 +1763,7 @@ fieldset legend {
     padding: 22px 16px 110px;
   }
   .page-head h1 {
-    padding-right: 84px;
+    padding-right: 160px;
   }
 }
 
