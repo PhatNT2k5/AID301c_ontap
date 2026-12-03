@@ -6,6 +6,7 @@ import { playCelebrate } from "../../lib/sound";
 import { navigate } from "../../lib/useHashRoute";
 import { useStore } from "../../store";
 import { startFixedExam } from "../exam/ExamPage";
+import { AutoNextControl } from "../review/AutoNextControl";
 import { SectionRecap } from "../review/SectionRecap";
 
 type PartStatus = "done" | "doing" | "new";
@@ -220,6 +221,7 @@ const PartDrill = ({ exam, part }: { exam: FptExam; part: ExamPart }) => {
       <Drill
         key={epoch}
         run={run}
+        autoNextMs={settings.autoNextOn ? settings.autoNextDelay * 1000 : undefined}
         header={
           <>
             <button className="back" onClick={() => navigate(`exams/${exam.id}`)}>
@@ -232,6 +234,7 @@ const PartDrill = ({ exam, part }: { exam: FptExam; part: ExamPart }) => {
                 · câu {part.from}–{part.to} trong đề {exam.term}
               </span>
             </p>
+            <AutoNextControl />
           </>
         }
         onChange={(next) => {
