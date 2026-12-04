@@ -463,18 +463,17 @@
    }
   ],
   "answer": [
-   "A"
+   "C"
   ],
   "multi": false,
-  "explanation": "Theo đáp án nguồn, mục tiêu làm sạch hợp lý là mỗi dòng là một customer, các cột là đặc trưng tổng hợp như total_sales, name, most_bought, vì bài toán quan tâm đến hành vi từng khách hàng và dạng bảng này dùng trực tiếp cho phân tích/mô hình. Dạng transactions trên rows (C) chỉ là dữ liệu thô gần như chưa được tổng hợp, còn daily revenue trên rows (B) làm mất thông tin cấp khách hàng.\n\nGhi chú kiểm tra: Nguồn mâu thuẫn (SU26 RE: A, Quizlet 1: C). A hợp lý hơn vì mục tiêu munging là tổng hợp về đơn vị phân tích (customer); C gần với dữ liệu thô ban đầu.",
+  "explanation": "Mục tiêu làm sạch hợp lý là đưa dữ liệu về mức transaction: mỗi dòng là một giao dịch (một lần mua) kèm các thông tin liên quan như customer_name, item_id, rồi từ đó mới liên kết dữ liệu sử dụng game (game usage) với giao dịch. Dạng này giữ đủ chi tiết để tổng hợp tiếp theo bất kỳ chiều nào. Gom theo customer (A) hay daily revenue (B) là bước tổng hợp sau, làm sớm sẽ mất thông tin chi tiết.",
   "chapterId": 1,
   "sources": [
    "Quizlet 1 #5",
    "SU26 RE #4"
   ],
   "answerSource": "official",
-  "needsReview": true,
-  "reviewReason": "Các nguồn cho đáp án khác nhau"
+  "needsReview": false
  },
  {
   "id": "su26re-13",
@@ -4784,19 +4783,18 @@
    }
   ],
   "answer": [
-   "A"
+   "D"
   ],
   "multi": false,
-  "explanation": "Theo đáp án nguồn (đề SU26 RE), một CNN đơn giản chạy trên cả mười lớp với toàn bộ dữ liệu đạt khoảng 62-77% accuracy, phù hợp với dataset ảnh màu như CIFAR-10 nơi CNN đơn giản thường chỉ đạt khoảng 70-75%. Mức 90-94% (D) chỉ đạt được với mô hình sâu hơn hoặc dataset dễ hơn.\n\nGhi chú kiểm tra: Nguồn mâu thuẫn (SU26 RE: A, cả hai Quizlet: D). Nếu dataset trong bài là CIFAR-10 thì A hợp lý; nếu là MNIST/Fashion-MNIST thì D hợp lý hơn, cần kiểm tra notebook gốc của Course 4.",
+  "explanation": "Trong notebook của Course 4, dataset là ảnh đen trắng 28x28 (Fashion-MNIST, 60000 mẫu train, 10000 mẫu test, channel = 1). CNN đơn giản train 5 epoch với optimizer adam trên cả 10 lớp đạt test accuracy 0.90, nên đáp án là 90-94% (D). Mức 62-77% (A) chỉ đúng với dataset ảnh màu khó hơn như CIFAR-10.",
   "chapterId": 4,
   "sources": [
    "Quizlet 1 #81",
    "Quizlet 2 #72",
    "SU26 RE #30"
   ],
-  "answerSource": "official",
-  "needsReview": true,
-  "reviewReason": "Các nguồn cho đáp án khác nhau"
+  "answerSource": "quizlet",
+  "needsReview": false
  },
  {
   "id": "su26re-35",
@@ -6760,10 +6758,10 @@
    }
   ],
   "answer": [
-   "B"
+   "A"
   ],
   "multi": false,
-  "explanation": "Trong case study, tham số regularization lambda (regParam) của ALS ảnh hưởng lớn nhất tới RMSE vì kiểm soát overfitting của các latent factor (B). So sánh explicit vs implicit (A) không phải yếu tố chính được tune, còn epsilon (C) và l1 vs l2 (D) không phải tham số chính của ALS trong Spark.",
+  "explanation": "Trong case study, so sánh huấn luyện explicit vs implicit (A) ảnh hưởng lớn nhất tới hiệu năng ALS, vì việc dùng cả dữ liệu feedback explicit (rating) và implicit (lượt xem, lượt click) cung cấp thông tin phong phú hơn về sở thích người dùng. Tune lambda/regularization (B) cũng quan trọng nhưng mức cải thiện nhỏ hơn; epsilon (C) và l1 vs l2 (D) không phải tham số chính của ALS trong Spark.",
   "chapterId": 5,
   "sources": [
    "Quizlet 1 #106",
