@@ -6630,10 +6630,10 @@
    }
   ],
   "answer": [
-   "C"
+   "E"
   ],
   "multi": false,
-  "explanation": "Cách được gợi ý là bind mounts (C): lệnh docker run -v $(pwd):/... gắn thẳng thư mục làm việc trên host (chứa notebook và script) vào container, sửa ở host thì container thấy ngay. Volumes (E) do Docker quản lý, phù hợp để lưu dữ liệu bền vững hơn là mở file đang làm việc; tmpfs mount (A) chỉ nằm trong bộ nhớ và mất khi container dừng; named pipe (B) và GitHub (D) không phải cách truy cập file trực tiếp.",
+  "explanation": "Đáp án là volumes (E): theo tài liệu Docker, volumes là cơ chế được khuyến nghị để chia sẻ và lưu dữ liệu (notebook, script) giữa host và container. Bind mounts (C) cũng gắn được thư mục host vào container nhưng không phải cách được khuyến nghị; tmpfs mount (A) chỉ nằm trong bộ nhớ và mất khi container dừng; named pipe (B) và GitHub (D) không phải cách truy cập file trực tiếp.",
   "chapterId": 5,
   "sources": [
    "Quizlet 1 #101",
@@ -6756,10 +6756,10 @@
    }
   ],
   "answer": [
-   "A"
+   "B"
   ],
   "multi": false,
-  "explanation": "Trong case study, so sánh huấn luyện explicit vs implicit (A) ảnh hưởng lớn nhất tới hiệu năng ALS, vì việc dùng cả dữ liệu feedback explicit (rating) và implicit (lượt xem, lượt click) cung cấp thông tin phong phú hơn về sở thích người dùng. Tune lambda/regularization (B) cũng quan trọng nhưng mức cải thiện nhỏ hơn; epsilon (C) và l1 vs l2 (D) không phải tham số chính của ALS trong Spark.",
+  "explanation": "Trong case study, tham số regularization lambda (regParam) của ALS cho mức cải thiện rõ nhất: RMSE giảm khi tune lambda, vì nó kiểm soát overfitting của các latent factor (B). So sánh explicit vs implicit (A) cũng có ảnh hưởng nhưng nhỏ hơn; epsilon (C) và l1 vs l2 (D) không áp dụng cho case study này.",
   "chapterId": 5,
   "sources": [
    "Quizlet 1 #106",
