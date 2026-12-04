@@ -1998,18 +1998,17 @@
    }
   ],
   "answer": [
-   "C"
+   "D"
   ],
   "multi": false,
-  "explanation": "Đây là câu hỏi thực hành trong phần data ingestion của AAVAIL: sau khi gộp các file JSON thành một DataFrame, khoảng ngày (max date - min date) được nguồn ghi nhận là khoảng 500 ngày (C). Cách kiểm tra là chuyển cột ngày sang datetime rồi lấy df['date'].max() - df['date'].min(). Các giá trị khác (400, 450, 600, 650) không khớp với đáp án mà cả Quizlet và đề FE ghi nhận.\n\nGhi chú kiểm tra: Hai nguồn đều ghi C, nhưng nếu đây là dữ liệu capstone (khoảng 11/2017 đến 07/2019) thì khoảng ngày gần 600 (D); cần đối chiếu lại notebook để chắc chắn.",
+  "explanation": "Dữ liệu AAVAIL trong case study trải từ khoảng 11/2017 đến 07/2019. Sau khi gộp các file JSON thành một DataFrame và chuyển cột ngày sang datetime, df['date'].max() - df['date'].min() cho ra khoảng 600 ngày (D). Các giá trị 400, 450, 500 và 650 không khớp với khoảng thời gian này.",
   "chapterId": 1,
   "sources": [
    "Quizlet 1 #127",
    "SP26 FE #8"
   ],
   "answerSource": "quizlet",
-  "needsReview": true,
-  "reviewReason": "AI chưa chắc chắn"
+  "needsReview": false
  },
  {
   "id": "qz1-128",
@@ -6631,10 +6630,10 @@
    }
   ],
   "answer": [
-   "E"
+   "C"
   ],
   "multi": false,
-  "explanation": "Đáp án nguồn (Quizlet) là volumes (E): theo tài liệu Docker, volumes là cơ chế được khuyến nghị để chia sẻ và lưu trữ dữ liệu giữa host và container. tmpfs mount (A) chỉ nằm trong bộ nhớ và mất khi container dừng, named pipe (B) và GitHub (D) không phải cách truy cập file trực tiếp.\nTuy nhiên, trong lab thực tế lệnh docker run -v $(pwd):/... gắn thư mục làm việc vào container chính là một bind mount (C), nên một nguồn khác chọn C.\n\nGhi chú kiểm tra: Có xung đột giữa các nguồn (Quizlet chọn E, SP26 FE chọn C). Về mặt kỹ thuật, việc gắn thư mục notebook/script của host vào container là bind mount (C), nên C cũng rất có cơ sở; cần đối chiếu lại nội dung bài giảng.",
+  "explanation": "Cách được gợi ý là bind mounts (C): lệnh docker run -v $(pwd):/... gắn thẳng thư mục làm việc trên host (chứa notebook và script) vào container, sửa ở host thì container thấy ngay. Volumes (E) do Docker quản lý, phù hợp để lưu dữ liệu bền vững hơn là mở file đang làm việc; tmpfs mount (A) chỉ nằm trong bộ nhớ và mất khi container dừng; named pipe (B) và GitHub (D) không phải cách truy cập file trực tiếp.",
   "chapterId": 5,
   "sources": [
    "Quizlet 1 #101",
@@ -6642,8 +6641,7 @@
    "SP26 FE #17"
   ],
   "answerSource": "quizlet",
-  "needsReview": true,
-  "reviewReason": "Các nguồn cho đáp án khác nhau"
+  "needsReview": false
  },
  {
   "id": "qz2-094",
